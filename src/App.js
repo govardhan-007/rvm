@@ -1,24 +1,30 @@
-import logo from './logo.svg';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import WelcomeScreen from './components/WelcomeScreen';
+import QRScanScreen from './components/QRScanScreen';
+import MemberItemScreen from './components/MemberItemScreen';
+import GuestWelcomeScreen from './components/GuestWelcomeScreen';
+import ProcessingScreen from './components/ProcessingScreen';
+import CompletionScreen from './components/CompletionScreen';
+import { RVMProvider } from './context/RVMContext';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <RVMProvider>
+      <div className="App">
+        <Router>
+          <Routes>
+            <Route path="/" element={<WelcomeScreen />} />
+            <Route path="/qr-scan" element={<QRScanScreen />} />
+            <Route path="/member-items" element={<MemberItemScreen />} />
+            <Route path="/guest-welcome" element={<GuestWelcomeScreen />} />
+            <Route path="/processing" element={<ProcessingScreen />} />
+            <Route path="/completion" element={<CompletionScreen />} />
+          </Routes>
+        </Router>
+      </div>
+    </RVMProvider>
   );
 }
 
